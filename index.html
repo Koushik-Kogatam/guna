@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>StarBuddy 🌟</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div id="app-container">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ONBOARDING SCREEN -->
+    <section id="screen-onboarding" class="screen">
+      <!-- Step 1: Welcome -->
+      <div class="ob-step active" id="ob-step-1">
+        <div class="mascot">⭐</div>
+        <h1 class="ob-title">Welcome to<br>StarBuddy!</h1>
+        <p class="ob-subtitle">Every day is an adventure!</p>
+        <button class="glass-button accent" onclick="app.nextOnboarding(1)">Let's Go! <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Step 2: Name -->
+      <div class="ob-step" id="ob-step-2">
+        <h2 class="ob-title">What's your name?</h2>
+        <input type="text" id="ob-name" placeholder="Your name here" autocomplete="off">
+        <button class="glass-button accent" onclick="app.nextOnboarding(2)">Next</button>
+      </div>
+
+      <!-- Step 3: Avatar -->
+      <div class="ob-step" id="ob-step-3">
+        <h2 class="ob-title">Choose your buddy!</h2>
+        <div class="grid-2" id="ob-avatars">
+          <!-- Populated by JS -->
+        </div>
+        <button class="glass-button accent mt-4" onclick="app.nextOnboarding(3)">Next</button>
+      </div>
+
+      <!-- Step 4: Theme -->
+      <div class="ob-step" id="ob-step-4">
+        <h2 class="ob-title">Pick your world!</h2>
+        <div class="grid-2" id="ob-themes">
+          <!-- Populated by JS -->
+        </div>
+        <button class="glass-button accent mt-4" onclick="app.finishOnboarding()">Start Adventure!</button>
+      </div>
+    </section>
+
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen">
+      <div id="home-header">
+        <div class="user-profile">
+          <div class="avatar-ring" id="home-avatar">⭐</div>
+          <div class="user-info">
+            <h2 id="home-name">Cosmo</h2>
+            <span class="level-badge" id="home-level">Lvl 1</span>
+          </div>
+        </div>
+        <div class="currency-pill">
+          <i class="fas fa-star coin-icon"></i> <span id="home-coins">0</span>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-header">
+          <span>XP to next level</span>
+          <span id="home-xp-text">0 / 100 XP</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="home-xp-bar"></div>
+        </div>
+      </div>
+
+      <div class="mascot-container">
+        <div class="speech-bubble" id="mascot-speech">Let's make today amazing! 🌟</div>
+        <div class="mascot" id="main-mascot">⭐</div>
+      </div>
+
+      <div class="quick-stats">
+        <div class="glass-panel stat-card">
+          <div class="val" id="stat-streak">0</div>
+          <div class="label">Day Streak 🔥</div>
+        </div>
+        <div class="glass-panel stat-card">
+          <div class="val" id="stat-tasks">0</div>
+          <div class="label">Tasks Done ✅</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALARM SCREEN -->
+    <section id="screen-alarms" class="screen">
+      <h1 class="display-font mb-4">My Alarms ⏰</h1>
+      <button class="glass-button accent w-100" onclick="app.openModal('alarm-modal')">
+        <i class="fas fa-plus"></i> New Alarm
+      </button>
+      <div class="alarm-list" id="alarm-list-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- CHECKLIST SCREEN -->
+    <section id="screen-checklist" class="screen">
+      <h1 class="display-font mb-4">Daily Quests ✅</h1>
+      <div class="tabs" id="routine-tabs">
+        <!-- Populated by JS -->
+      </div>
+      
+      <div class="progress-container mb-4">
+        <div class="progress-header">
+          <span>Routine Progress</span>
+          <span id="routine-progress-text">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="routine-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="task-list" id="task-list-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- CALENDAR SCREEN -->
+    <section id="screen-calendar" class="screen">
+      <div class="calendar-header">
+        <button class="cal-nav-btn" onclick="app.changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+        <h2 class="display-font" id="cal-month-year">May 2026</h2>
+        <button class="cal-nav-btn" onclick="app.changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <div class="days-grid">
+        <div class="day-label">S</div><div class="day-label">M</div><div class="day-label">T</div>
+        <div class="day-label">W</div><div class="day-label">T</div><div class="day-label">F</div><div class="day-label">S</div>
+      </div>
+      <div class="days-grid" id="cal-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="d-flex justify-content-between mb-2">
+        <h3>Events</h3>
+        <button class="glass-button accent" style="padding: 4px 12px; font-size: 0.9rem;" onclick="app.openModal('event-modal')"><i class="fas fa-plus"></i></button>
+      </div>
+      <div class="events-list" id="cal-events-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- NAVIGATION BAR -->
+    <nav id="bottom-nav">
+      <button class="nav-btn active" onclick="app.navTo('home')" id="nav-home">
+        <i class="fas fa-home icon"></i>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" onclick="app.navTo('alarms')" id="nav-alarms">
+        <i class="fas fa-clock icon"></i>
+        <span>Alarms</span>
+      </button>
+      <button class="nav-btn" onclick="app.navTo('checklist')" id="nav-checklist">
+        <i class="fas fa-check-square icon"></i>
+        <span>Quests</span>
+      </button>
+      <button class="nav-btn" onclick="app.navTo('calendar')" id="nav-calendar">
+        <i class="fas fa-calendar-alt icon"></i>
+        <span>Calendar</span>
+      </button>
+    </nav>
+
+    <!-- MODALS -->
+    
+    <!-- Add Alarm Modal -->
+    <div class="modal-overlay" id="alarm-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="display-font">New Alarm ⏰</h2>
+          <button class="close-btn" onclick="app.closeModal('alarm-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="alarm-time-input" value="07:00">
+        </div>
+        <div class="form-group">
+          <label>Alarm Type</label>
+          <select id="alarm-type-input">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How to Stop It?</label>
+          <select id="alarm-challenge-input">
+            <option value="math">🧮 Math Challenge</option>
+            <option value="tap">⭐ Tap Challenge</option>
+          </select>
+        </div>
+        <button class="glass-button accent w-100 mt-4" onclick="app.saveAlarm()">Save Alarm</button>
+      </div>
+    </div>
+
+    <!-- Alarm Fire Overlay (Fullscreen) -->
+    <div id="alarm-fire-overlay">
+      <div class="pulse-circle" id="fire-icon">⏰</div>
+      <div class="fire-time" id="fire-time-display">07:00</div>
+      <div class="fire-label" id="fire-label-display">Wake Up!</div>
+      
+      <div class="challenge-box" id="fire-challenge-box">
+        <!-- Dynamic Challenge Content injected here -->
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="sounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
